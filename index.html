@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanford Shuttle Commute Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Stanford Shuttle Commute Planner</h1>
+            <p class="subtitle">Alameda de las Pulgas ↔ Knight Management Center</p>
+        </header>
+
+        <!-- Journey Toggle -->
+        <div class="journey-toggle">
+            <button id="outbound-tab" class="btn btn--primary toggle-btn active">
+                Outbound Journey
+            </button>
+            <button id="return-tab" class="btn btn--secondary toggle-btn">
+                Return Journey  
+            </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="filter-group">
+                <label class="form-label">Connection Quality</label>
+                <select id="quality-filter" class="form-control">
+                    <option value="all">All Connections</option>
+                    <option value="Good">Good (≤5 min wait)</option>
+                    <option value="Longer wait">Longer wait (6-10 min)</option>
+                    <option value="Long wait">Long wait (>10 min)</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="form-label">Time of Day</label>
+                <select id="time-filter" class="form-control">
+                    <option value="all">All Times</option>
+                    <option value="morning">Morning (6 AM - 12 PM)</option>
+                    <option value="afternoon">Afternoon (12 PM - 6 PM)</option>
+                    <option value="evening">Evening (6 PM - 9 PM)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Journey Content -->
+        <div id="outbound-content" class="journey-content active">
+            <div class="journey-header">
+                <h2>Outbound Journey Options</h2>
+                <p>From Alameda de las Pulgas to Knight Management Center</p>
+            </div>
+            <div id="outbound-options" class="options-container">
+                <!-- Options will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <div id="return-content" class="journey-content">
+            <div class="journey-header">
+                <h2>Return Journey Options</h2>
+                <p>From Knight Management Center to Alameda de las Pulgas</p>
+            </div>
+            <div id="return-options" class="options-container">
+                <!-- Options will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Route Information Panel -->
+        <div class="route-info">
+            <h3>Route Information</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>Journey Overview</h4>
+                    <ul>
+                        <li><strong>Total Time:</strong> ~40 minutes</li>
+                        <li><strong>Walking to SLAC stop:</strong> 12 minutes</li>
+                        <li><strong>SLAC shuttle:</strong> 16 minutes</li>
+                        <li><strong>Transfer at ChEM-H:</strong> 1-20 minutes wait</li>
+                        <li><strong>Line C shuttle:</strong> 4 minutes</li>
+                        <li><strong>Walking to KMC:</strong> 4 minutes</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>Service Information</h4>
+                    <ul>
+                        <li><strong>SLAC Hours:</strong> 7:00 AM - 8:20 PM</li>
+                        <li><strong>Line C Hours:</strong> 7:14 AM - 8:21 PM</li>
+                        <li><strong>Frequency:</strong> SLAC every 40 min, Line C varies</li>
+                        <li><strong>Service Days:</strong> Monday-Friday only</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h4>Transfer Tips</h4>
+                    <ul>
+                        <li>Green connections have ≤5 min wait time</li>
+                        <li>Yellow connections have 6-10 min wait time</li>
+                        <li>Red connections have >10 min wait time</li>
+                        <li>Plan for weather delays during transfers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detailed Journey Modal -->
+        <div id="journey-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Journey Details</h3>
+                    <button id="close-modal" class="btn btn--secondary modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="journey-steps">
+                        <!-- Steps will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
